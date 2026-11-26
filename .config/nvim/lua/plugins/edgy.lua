@@ -1,3 +1,14 @@
+local function toggleterm_direction(direction)
+    return function(buf, win)
+        local id = vim.b[buf].toggle_number
+        if not id or vim.api.nvim_win_get_config(win).relative ~= "" then
+            return false
+        end
+        local term = require("toggleterm.terminal").get(id)
+        return term ~= nil and term.direction == direction
+    end
+end
+
 return {
     "folke/edgy.nvim",
     event = "VeryLazy",
@@ -6,7 +17,14 @@ return {
         vim.opt.splitkeep = "screen"
     end,
     opts = {
+        animate = { enabled = true },
         bottom = {
+            {
+                ft = "toggleterm",
+                title = "Terminal",
+                size = { height = 0.5 },
+                filter = toggleterm_direction("horizontal"),
+            },
             {
                 ft = "trouble",
                 title = "Trouble",
@@ -22,12 +40,21 @@ return {
                 { ft = "trouble", title = "Trouble", size = { height = 0.3 } },
             },
         },
+        right = {
+            {
+                ft = "toggleterm",
+                title = "Terminal",
+                size = { width = 0.5 },
+                filter = toggleterm_direction("vertical"),
+            },
+        },
         left = {
             {
                 ft = "neo-tree",
                 title = "Neo-Tree",
-                size = { width = 40, height = 0.5 },
+                size = { width = 40 },
             },
+            { ft = "OverseerList", title = "Overseer", size = { height = 1 / 3 } },
         },
     },
 }

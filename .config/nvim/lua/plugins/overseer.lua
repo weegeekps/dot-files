@@ -4,7 +4,7 @@ return {
     ---@type overseer.SetupOpts
     opts = {
         task_list = {
-            direction = "bottom",
+            direction = "left",
         },
         component_aliases = {
             default = {
@@ -17,5 +17,6 @@ return {
     },
     keys = {
         { "<Leader>mo", ":OverseerToggle<CR>", desc = "Toggle Overseer" },
+        { "<Leader>mp", "<cmd>OverseerRun<CR>", desc = "Pick Overseer Task" },
     },
 }
