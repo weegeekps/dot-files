@@ -32,11 +32,22 @@ vim.cmd.colorscheme("base16-tomorrow-night")
 -- Neovide Font
 vim.opt.guifont = "Fira Code:h12"
 
--- glTF Helpers
+-- Filetype Helpers
 vim.filetype.add({
     extension = {
         gltf = "json",
     },
+    pattern = {
+        [".*/templates/.*%.html"] = "tera",
+        [".*%.tera%.html"] = "tera",
+    },
+})
+vim.treesitter.language.register("tera", "tera")
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "tera",
+    callback = function(args)
+        vim.treesitter.start(args.buf, "tera")
+    end,
 })
 
 -- Session

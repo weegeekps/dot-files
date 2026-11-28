@@ -20,13 +20,24 @@ return {
                 c = { "clang_format" },
                 typescript = { "prettier" },
                 javascript = { "prettier" },
-                html = { "prettier" },
+                html = { "djlint", "prettier", stop_after_first = true },
+                htmldjango = { "djlint" },
+                tera = { "djlint" },
                 css = { "prettier" },
-                json = { "prettier", "", stop_after_first = true },
+                json = { "prettier" },
                 lua = { "stylua" },
                 d2 = { "d2" },
             },
             formatters = {
+                djlint = {
+                    command = require("conform.util").from_node_modules("djlint"),
+                    require_cwd = true,
+                    cwd = require("conform.util").root_file({
+                        "djlint.toml",
+                        ".djlint.toml",
+                        ".djlintrc",
+                    }),
+                },
                 clang_format = {
                     command = "clang-format-18",
                     prepend_args = { "--style=file", "--fallback-style=LLVM" },
@@ -49,10 +60,14 @@ return {
                     }),
                 },
             },
-            format_on_save = {
-                timeout_ms = 500,
-                lsp_fallback = true,
-            },
+            format_on_save = function(bufnr)
+                local external_only =
+                    vim.tbl_contains({ "html", "css", "json", "javascript", "typescript" }, vim.bo[bufnr].filetype)
+                return {
+                    timeout_ms = 500,
+                    lsp_format = external_only and "never" or "fallback",
+                }
+            end,
         })
     end,
 }
