@@ -24,7 +24,7 @@ return {
                 htmldjango = { "djlint" },
                 tera = { "djlint" },
                 css = { "prettier" },
-                json = { "prettier" },
+                json = { "prettier", lsp_format = "fallback" },
                 lua = { "stylua" },
                 d2 = { "d2" },
             },
@@ -62,7 +62,7 @@ return {
             },
             format_on_save = function(bufnr)
                 local external_only =
-                    vim.tbl_contains({ "html", "css", "json", "javascript", "typescript" }, vim.bo[bufnr].filetype)
+                    vim.tbl_contains({ "html", "css", "javascript", "typescript" }, vim.bo[bufnr].filetype)
                 return {
                     timeout_ms = 500,
                     lsp_format = external_only and "never" or "fallback",

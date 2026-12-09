@@ -58,6 +58,6 @@ if vim.g.neovide then
     keymap("n", "<C-->", function()
         -- On Windows I use a 0.8 scaling factor.
         -- See options.lua
-        vim.g.neovide_scale_factor = vim.fn.has("win64") and 0.8 or 1.0
+        vim.g.neovide_scale_factor = vim.fn.has("win64") == 1 and 0.8 or 1.0
     end, { desc = "Reset Zoom", noremap = true, silent = true })
 end

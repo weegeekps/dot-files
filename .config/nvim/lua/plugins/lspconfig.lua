@@ -29,6 +29,95 @@ return {
         })
         vim.lsp.enable("vtsls")
 
+        vim.lsp.config("html", {
+            init_options = {
+                provideFormatter = false,
+                embeddedLanguages = {
+                    css = true,
+                    javascript = true,
+                },
+            },
+        })
+        vim.lsp.enable("html")
+
+        vim.lsp.config("cssls", {
+            init_options = {
+                provideFormatter = false,
+            },
+            settings = {
+                css = {
+                    validate = true,
+                    lint = {
+                        unknownAtRules = "ignore",
+                    },
+                },
+                scss = {
+                    validate = true,
+                },
+                less = {
+                    validate = true,
+                },
+            },
+        })
+        vim.lsp.enable("cssls")
+
+        vim.lsp.config("tailwindcss", {
+            filetypes = vim.list_extend(vim.deepcopy(vim.lsp.config["tailwindcss"].filetypes), { "tera" }),
+            settings = {
+                tailwindCSS = {
+                    validate = true,
+                    includeLanguages = {
+                        tera = "html",
+                        htmldjango = "html",
+                    },
+                },
+            },
+        })
+        vim.lsp.enable("tailwindcss")
+
+        vim.lsp.config("emmet_language_server", {
+            filetypes = vim.list_extend(vim.deepcopy(vim.lsp.config["emmet_language_server"].filetypes), { "tera" }),
+            init_options = {
+                includeLanguages = {
+                    tera = "html",
+                    htmldjango = "html",
+                },
+                showAbbreviationSuggestions = true,
+                showExpandedAbbreviation = "always",
+                showSuggestionsAsSnippets = true,
+            },
+        })
+        vim.lsp.enable("emmet_language_server")
+
+        vim.lsp.config("eslint", {
+            settings = {
+                validate = "on",
+                format = false,
+                run = "onType",
+                workingDirectory = {
+                    mode = "auto",
+                },
+            },
+        })
+        vim.lsp.enable("eslint")
+
+        vim.lsp.config("jsonls", {
+            settings = {
+                json = {
+                    format = {
+                        enable = true,
+                    },
+                    keepLines = {
+                        enable = true,
+                    },
+                    validate = {
+                        enable = true,
+                    },
+                },
+            },
+        })
+        vim.lsp.enable("jsonls")
+
         local clangd_markers = vim.lsp.config["clangd"].root_markers or {}
         vim.lsp.config("clangd", {
             cmd = {

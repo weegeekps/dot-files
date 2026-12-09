@@ -168,7 +168,29 @@ feature = "lsp"
 platform = ["npm"]
 package = "@vtsls/language-server"
 
-# The project level TypeScript SDK is used.
+[dependency]
+name = "vscode-langservers-extracted"
+feature = "lsp"
+
+[[dependency.target]]
+platform = ["npm"]
+package = "vscode-langservers-extracted"
+
+[dependency]
+name = "emmet-language-server"
+feature = "lsp"
+
+[[dependency.target]]
+platform = ["npm"]
+package = "@olrtg/emmet-language-server"
+
+[dependency]
+name = "tailwindcss-language-server"
+feature = "lsp"
+
+[[dependency.target]]
+platform = ["npm"]
+package = "@tailwindcss/language-server"
 
 ###################################
 # Formatting

@@ -55,10 +55,15 @@ vim.o.sessionoptions = "blank,buffers,curdir,folds,help,tabpages,winsize,winpos,
 
 -- Scaling on Linux
 if vim.g.neovide then
-    vim.g.neovide_scale_factor = 1.4
+    local hostname = vim.fn.hostname()
+    if hostname == "majorian" then
+        vim.g.neovide_scale_factor = 1.0
+    else
+        vim.g.neovide_scale_factor = 1.4
+    end
 end
 
 -- Scaling for Windows
-if vim.g.neovide and vim.fn.has("win64") then
+if vim.g.neovide and vim.fn.has("win64") == 1 then
     vim.g.neovide_scale_factor = 0.8
 end
