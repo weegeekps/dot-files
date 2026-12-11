@@ -15,6 +15,7 @@ return {
         })
         vim.lsp.config("*", { capabilities = capabilities })
 
+        vim.lsp.enable("basedpyright")
         vim.lsp.enable("rust_analyzer")
 
         vim.lsp.config("vtsls", {
@@ -72,6 +73,44 @@ return {
                     },
                 },
             },
+            workspace_required = true,
+            root_dir = function(bufnr, on_dir)
+                local root = vim.fs.root(bufnr, function(name, path)
+                    if name:match("^tailwind%.config%.[cm]?[jt]s$") then
+                        return true
+                    end
+
+                    if name ~= "package.json" then
+                        return false
+                    end
+
+                    local ok, pkg = pcall(function()
+                        local file = vim.fs.joinpath(path, name)
+                        return vim.json.decode(table.concat(vim.fn.readfile(file), "\n"))
+                    end)
+
+                    if not ok or type(pkg) ~= "table" then
+                        return false
+                    end
+
+                    for _, section in ipairs({
+                        "dependencies",
+                        "devDependencies",
+                        "optionalDependencies",
+                        "peerDependencies",
+                    }) do
+                        local deps = pkg[section]
+                        if type(deps) == "table" and type(deps.tailwindcss) == "string" then
+                            return true
+                        end
+                    end
+                    return false
+                end)
+
+                if root then
+                    on_dir(root)
+                end
+            end,
         })
         vim.lsp.enable("tailwindcss")
 
