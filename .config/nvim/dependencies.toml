@@ -192,6 +192,14 @@ feature = "lsp"
 platform = ["npm"]
 package = "@tailwindcss/language-server"
 
+[dependency]
+name = "basedpyright"
+feature = "lsp"
+
+[[dependency.target]]
+platform = ["pipx"]
+package = "basedpyright"
+
 ###################################
 # Formatting
 ###################################
