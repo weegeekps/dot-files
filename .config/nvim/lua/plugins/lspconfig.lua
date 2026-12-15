@@ -157,6 +157,41 @@ return {
         })
         vim.lsp.enable("jsonls")
 
+        vim.lsp.config("harper_ls", {
+            settings = {
+                ["harper-ls"] = {
+                    userDictPath = "",
+                    workspaceDictPath = "",
+                    fileDictPath = "",
+                    linters = {
+                        SpellCheck = true,
+                        SpelledNumbers = false,
+                        AnA = true,
+                        SentenceCapitalization = false,
+                        UnclosedQuotes = true,
+                        WrongApostrophe = false,
+                        LongSentences = true,
+                        RepeatedWords = true,
+                        Spaces = true,
+                        CorrectNumberSuffix = true,
+                    },
+                    codeActions = {
+                        ForceStable = false,
+                    },
+                    markdown = {
+                        IgnoreLinkTitle = false,
+                    },
+                    diagnosticSeverity = "hint",
+                    isolateEnglish = false,
+                    dialect = "American",
+                    maxFileLength = 120000,
+                    ignoredLintsPath = "",
+                    excludePatterns = {},
+                },
+            },
+        })
+        vim.lsp.enable("harper_ls")
+
         local clangd_markers = vim.lsp.config["clangd"].root_markers or {}
         vim.lsp.config("clangd", {
             cmd = {
