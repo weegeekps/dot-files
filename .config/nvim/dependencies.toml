@@ -192,6 +192,15 @@ feature = "lsp"
 platform = ["npm"]
 package = "@tailwindcss/language-server"
 
+[dependency]
+name = "harper"
+feature = "lsp"
+
+[[dependency.target]]
+platform = ["cargo"]
+package = "harper-ls"
+flags = ["--locked"]
+
 ###################################
 # Formatting
 ###################################
