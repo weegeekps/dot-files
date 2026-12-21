@@ -12,7 +12,7 @@ return {
     ---@type AutoSession.Config
     config = function()
         require("auto-session").setup({
-            allowed_dirs = { "~/Projects/**", "~/dot-files/**" },
+            allowed_dirs = { "~/Projects/*", "~/dot-files/**" },
             auto_restore_last_session = false,
             close_filetypes_on_save = {
                 "lazy",
